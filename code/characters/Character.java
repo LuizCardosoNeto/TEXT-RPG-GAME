@@ -1,5 +1,5 @@
 package code.characters;
-import code.itens.*;
+
 public abstract class Character
 {
     protected int level = 1;//Initial Level
@@ -67,5 +67,21 @@ public abstract class Character
         this.maxDp += 1;
         this.maxEp += 2;
     }
-
+    //Getters
+    public int getHp()
+    {
+        return this.hp;
+    }
+    public int getDp()
+    {
+        return this.dp;
+    }
+    public int getEp()
+    {
+        return this.ep;
+    }
+    public int getAtk()
+    {
+        return this.atk;
+    }
 }

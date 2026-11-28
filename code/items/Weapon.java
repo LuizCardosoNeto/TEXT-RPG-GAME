@@ -1,4 +1,5 @@
 package code.items;
+import code.charaters.*;
 
 public class Weapon extends Item
 {
@@ -12,8 +13,8 @@ public class Weapon extends Item
     }
 
     //Weapon Methods
-    public void WeaponDamege(Weapon weapon)
+    public int WeaponDamege(Weapon weapon)
     {
-        return PlayerCharacter.atk + bonusDamege;
+        return PlayerCharacter.getAtk() + bonusDamege;
     }
 }

@@ -3,9 +3,9 @@ import java.util.*;
 import code.narrative.Choice;
 public class Inventory
 {
-    ArrayList<Item> inventory;
-    int backPackSize;
-    Weapon EquipedWeapon; 
+    public ArrayList<Item> inventory;
+    public int backPackSize;
+    public Weapon EquipedWeapon; 
     //0 = Pockets(5); 1 = SmallBackPack(10);
     //2 = MediumBackPack(15); 3 = BigBackPack(20);
 
@@ -22,19 +22,21 @@ public class Inventory
     {
         if(inventory.size() < backPackSize)
         {
+            if(item instanceof Weapon)
+            {
+                boolean EquipWeapon = Choice.Yes_or_No("Deseja equipar "+item+" como sua arma principal?");
+                if(EquipWeapon == true)
+                {
+                    EquipedWeapon = (Weapon) item;
+                }
             inventory.add(item);
+            }
         }
         else
         {
             System.out.println("Não há espaço suficiente em seu inventario!");
         }
-        if(item instanceof Weapon)
-        {
-            boolean EquipWeapon = Choice.Yes_or_No("Deseja equipar "+item+" como sua arma principal?");
-            if(EquipWeapon == true)
-            {
-                EquipedWeapon = (Weapon) item;
-            }
+
         }
     }
     public void RemoveItem(Item item)

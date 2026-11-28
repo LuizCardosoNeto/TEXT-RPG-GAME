@@ -1,4 +1,5 @@
 package code.skills;
+import code.characters.Character;
 
 public abstract class Skill
 {
@@ -15,7 +16,7 @@ public abstract class Skill
       BUFF
    }
    //Constructor Method
-   public Skill()
+   public Skill(String name, String description, int cost, SkillType type)
    {
       this.name = name;
       this.description = description;
@@ -27,7 +28,7 @@ public abstract class Skill
    //Abstract Method
    public boolean CanAffort(Character caster)
    {
-      if(caster.ep >= cost)
+      if(caster.getEp() >= cost)
       {
          return true;
       }
