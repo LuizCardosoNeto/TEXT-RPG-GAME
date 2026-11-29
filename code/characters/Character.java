@@ -48,7 +48,10 @@ public abstract class Character
             this.hp = this.maxHp;
         }
     }
-    
+    public void defend(int dp)
+    {
+        //In Progress
+    }
     public void GainXp(int obtainedXp)
     {
         this.xp += obtainedXp;
@@ -67,21 +70,48 @@ public abstract class Character
         this.maxDp += 1;
         this.maxEp += 2;
     }
+    public boolean isAlive()
+    {
+        if(hp>=0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
     //Getters
     public int getHp()
     {
         return this.hp;
     }
+    public int getMaxHp()
+    {
+        return this.maxHp;
+    }
     public int getDp()
     {
         return this.dp;
+    }
+    public int getMaxDp()
+    {
+        return this.maxDp;
     }
     public int getEp()
     {
         return this.ep;
     }
+    public int getMaxEp()
+    {
+        return this.maxEp;
+    }
     public int getAtk()
     {
         return this.atk;
+    }
+    public String getName()
+    {
+        return this.name;
     }
 }
