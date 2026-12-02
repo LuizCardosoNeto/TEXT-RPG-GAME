@@ -7,13 +7,15 @@ public class Battle
     private PlayerCharacter player;
     private BaseEnemy enemy;
     private Scanner scanner;
-    private int turn = 1;
+    private int turn;
 
     //Constructor Method
     public Battle(PlayerCharacter player, BaseEnemy enemy)
     {
         this.player = player;
         this.enemy = enemy;
+        this.scanner = new Scanner(System.in);
+        this.turn = 1;
     }
 
     public CombatResult Start()
@@ -21,14 +23,38 @@ public class Battle
         System.out.println("\n   COMBATE INICIADO!   \n"+player.getName()+" .VS. "+enemy.getName());
         while(player.IsAlive()==true && enemy.IsAlive()==true)
         {
+            System.out.println("---TURNO: "+ turn"---");
+            PrintStatus();
 
+            //player turn
+            player.defending(false);
+            escaped = HandlePlayerTurn();
+            if(escaped == true)
+            {
+                System.out.println("Fuga bem sucedida!");
+                return CombatResult.ESCAPED;
+            }
+            if(enemy.isAlive() == false)
+            {
+                System.out.println(enemy.getName() + " foi Derrotado!");
+                System.out.println(player.getName() + " VENCEU! Parabens!");
+                return CombatResult.VICTORY;
+            }
+            enemy.defending(false);
+            handleEnemyTurn()
+            if(player.isAlive() == false)
+            {
+                System.out.println(player.getName() + "foi derrotado!");
+                return CombatResult.DEFEAT;
+            }
+            turn++;
         }
     }
     private void PrintStatus()
     {
-        System.out.println("\n %s: HP:%d/%d | EP: %d/%d",
+        System.out.printf("\n %s: HP:%d/%d | EP: %d/%d",
         player.getName(), player.getHp(), player.getMaxHp(), player.getEp(), player.getMaxEp());
-        System.out.println("\n %s: HP:%d/%d | EP: %d/%d",
+        System.out.printf("\n %s: HP:%d/%d | EP: %d/%d",
         enemy.getName(), enemy.getHp(), enemy.getMaxHp(), enemy.getEp(), enemy.getMaxEp())
     }
     private boolean HandlePlayerTurn()
@@ -42,7 +68,7 @@ public class Battle
                 player.attack(enemy);
                 return false;
             case 2:
-                player.defend(player.getEp());
+                player.defending(true);
                 System.out.println(player.getName()+" Assume uma postura defensiva...")
                 return false;
             case 3:
@@ -69,7 +95,14 @@ public class Battle
     }
     private void handleEnemyTurn()
     {
-        //do something
+        if(enemy.getHp >= enemy.getMaxHp && math.random <= 0.25)
+        {
+            enemy.defending(true);
+        }
+        else
+        {
+            enemy.attack(player);
+        }
     }
     private boolean handleSkillMenu() 
     {

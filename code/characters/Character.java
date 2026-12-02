@@ -48,7 +48,7 @@ public abstract class Character
             this.hp = this.maxHp;
         }
     }
-    public void defend(int dp)
+    public void defending(boolean x)
     {
         //In Progress
     }
